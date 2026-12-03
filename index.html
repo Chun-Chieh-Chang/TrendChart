@@ -31,7 +31,7 @@
         <main class="main-content">
             <!-- Summary Cards -->
             <div class="summary-grid">
-                <div class="summary-card user-card">
+                <div class="summary-card">
                     <div class="card-icon cobalt">
                         <i data-lucide="list"></i>
                     </div>
@@ -40,7 +40,7 @@
                         <span id="total-rows" class="metric-value hero">0</span>
                     </div>
                 </div>
-                <div class="summary-card user-card">
+                <div class="summary-card">
                     <div class="card-icon cyan">
                         <i data-lucide="filter"></i>
                     </div>
@@ -49,7 +49,7 @@
                         <span id="filtered-rows" class="metric-value hero">0</span>
                     </div>
                 </div>
-                <div class="summary-card stats-group-card assistant-card">
+                <div class="summary-card stats-group-card">
                     <div class="mini-stats-grid">
                         <div class="mini-stat" data-formula="C_a = \frac{\bar{X} - \text{Target}}{T/2}">
                             <label>Ca</label>
@@ -71,7 +71,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="summary-card assistant-card">
+                <div class="summary-card">
                     <div class="card-icon amber">
                         <i data-lucide="sigma"></i>
                     </div>
@@ -81,7 +81,7 @@
                         <div class="sub-text" id="cl-text">UCL: - | LCL: -</div>
                     </div>
                 </div>
-                <div class="summary-card dev-card assistant-card">
+                <div class="summary-card">
                     <div class="card-info">
                         <label>標準差 (StdDev)</label>
                         <div class="dev-stats">
@@ -137,7 +137,6 @@
                             <h3>數據管理與操作</h3>
                             <ul>
                                 <li><b>狀態持久化：</b> 系統會自動記憶您的工作表選擇、圖表軸向與篩選條件。更換檔案或切換工作表時，只要欄位名稱匹配，設定將自動套用。</li>
-                                <li><b>數據預覽：</b> 採用高效能技術載入所有篩選數據。若數據量較大，會隨著捲動自動加載。</li>
                                 <li><b>多表拼接：</b> 在選擇工作表時按住 Ctrl，可將多個表單的數據直向合併為單一數據源進行分析。</li>
                             </ul>
                         </div>
@@ -145,8 +144,8 @@
                             <h3>快捷操作技巧</h3>
                             <ul>
                                 <li><b>圖表縮放：</b> 在圖表上按住左鍵拖曳可放大特定區域，雙擊滑鼠可重置縮放。</li>
-                                <li><b>快速篩選：</b> 每次更換篩選條件，上方統計數值與下方表格將同步即時更新。</li>
-                                <li><b>統計導出：</b> 提供 PNG 格式圖表下載與篩選後數據的 Excel 匯出功能。</li>
+                                <li><b>快速篩選：</b> 每次更換篩選條件，上方統計數值與圖表將同步即時更新。</li>
+                                <li><b>圖表匯出：</b> 趨勢圖與常態分佈圖皆支援一鍵下載白底高解析度 PNG 圖檔。</li>
                             </ul>
                         </div>
                     </div>
@@ -156,7 +155,7 @@
             <!-- Charts Section -->
             <div id="charts-main-container" class="charts-grid dual-view">
                 <!-- Trend Chart Card -->
-                <div id="trend-card" class="content-card chart-container">
+                <div id="trend-card" class="content-card">
                     <div class="card-header">
                         <h3 class="card-title">數據趨勢圖</h3>
                         <div class="card-actions">
@@ -174,7 +173,7 @@
                 </div>
 
                 <!-- Normal Distribution Card -->
-                <div id="dist-card" class="content-card chart-container">
+                <div id="dist-card" class="content-card">
                     <div class="card-header">
                         <h3 class="card-title">常態分佈分析</h3>
                         <div class="card-actions">

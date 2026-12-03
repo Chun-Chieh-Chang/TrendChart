@@ -7,7 +7,6 @@
 
     /* 基底色 (Base Surface) — 冷灰 (Weibull-Analyst --brand-bg) */
     --surface: #e3e5e9;
-    --surface-deep: #d9dce2;
     --shade: rgba(133, 140, 152, 0.45);
     --shade-soft: rgba(133, 140, 152, 0.35);
     --light: rgba(255, 255, 255, 0.90);
@@ -28,10 +27,9 @@
     --text-muted: #5f6775;
     --divider: rgba(30, 34, 43, 0.14);
 
-    /* 品牌深海軍藍 & 互動藍 (Weibull-Analyst --brand-primary / --brand-accent) */
+    /* 品牌深海軍藍 (Weibull-Analyst --brand-primary) */
     --accent: #1e3a5f;
     --accent-deep: #2c4a6e;
-    --accent-interactive: #3b82f6;
     --accent-soft: rgba(30, 58, 95, 0.14);
     --accent-grad: linear-gradient(90deg, #2c4a6e 0%, #1e3a5f 100%);
 
@@ -39,19 +37,9 @@
     --status-green: #046c4e;
     --status-green-soft: rgba(16, 185, 129, 0.14);
     --status-amber: #9a4708;
-    --status-amber-soft: rgba(245, 158, 11, 0.16);
     --system-red: #c81e1e;
-    --system-red-soft: rgba(239, 68, 68, 0.14);
     --system-red-light: #f7e4e4;
     --status-amber-light: #f6ead9;
-
-    /* 舊變數映射 (referenced by app.js for Ca/Cpk grading & date hints) */
-    --user-cobalt: var(--accent);
-    --assistant-cyan: var(--text-secondary);
-    --workbench-bg: var(--surface);
-    --card-bg: var(--surface);
-    --border-color: var(--divider);
-    --border-subtle: var(--divider);
 
     /* 圓角 (Radius) */
     --radius-sm: 10px;
@@ -65,9 +53,8 @@
     --transition-fast: all 0.2s var(--ease);
     --transition-smooth: width 0.35s var(--ease), min-width 0.35s var(--ease), padding 0.35s var(--ease), margin 0.35s var(--ease);
 
-    /* 字體 (Fonts — native stacks, no external load) */
+    /* 字體 (Fonts — native stack, no external load) */
     --font-sans: var(--vscode-font-family, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
-    --font-mono: var(--vscode-editor-font-family, "JetBrains Mono", "SF Mono", Consolas, Menlo, Monaco, monospace);
 
     --label-tracking: 0.12em;
 }
@@ -799,13 +786,6 @@ input[type="checkbox"]:focus-visible {
     height: 22px;
     stroke-width: 2;
 }
-
-/* Card Variant Classes (no additional styling needed) */
-.summary-card.user-card { }
-.summary-card.assistant-card { }
-.summary-card.dev-card { }
-
-.chart-container { }
 
 .card-actions {
     display: flex;

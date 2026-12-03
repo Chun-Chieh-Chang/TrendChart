@@ -208,5 +208,5 @@
 - [ ] **報告模板生成**：一鍵生成包含統計數據與圖表的 PDF/HTML 報告頁面。
 
 ---
-*Last Updated: 2026-10-01*
-*Status: Active / Green Inset Focus (v1.10.4)*
+*Last Updated: 2026-12-03*
+*Status: Active / Cool Grey Soft UI (v1.11.0)*

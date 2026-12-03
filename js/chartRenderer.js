@@ -3,7 +3,6 @@
  * Handles Plotly.js chart generation and updates for Precision Instrument Workbench
  */
 const ChartRenderer = (() => {
-    const TREND_CHART_HEIGHT_RATIO = 0.8;
     const FONT_FAMILY = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
     // 數據色盤（Weibull 深海軍藍主導）：首系列 #1e3a5f 與 Weibull Group A 同源，所有系列與白字懸浮框皆達 WCAG AA (>= 4.5:1)
     const COLOR_PALETTE = ['#1e3a5f', '#2563eb', '#0e7490', '#6d28d9', '#475569'];

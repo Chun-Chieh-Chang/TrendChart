@@ -725,7 +725,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const absCa = Math.abs(caVal);
                 caValueEl.textContent = caVal.toFixed(4) + '%';
                 if (absCa <= 12.5) caValueEl.style.color = 'var(--status-green)';
-                else if (absCa <= 25) caValueEl.style.color = 'var(--user-cobalt)';
+                else if (absCa <= 25) caValueEl.style.color = 'var(--accent)';
                 else if (absCa <= 50) caValueEl.style.color = 'var(--status-amber)';
                 else caValueEl.style.color = 'var(--system-red)';
             } else {
@@ -738,7 +738,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (val !== null) {
                     el.textContent = val.toFixed(4);
                     if (val >= 1.67) el.style.color = 'var(--status-green)';
-                    else if (val >= 1.33) el.style.color = 'var(--user-cobalt)';
+                    else if (val >= 1.33) el.style.color = 'var(--accent)';
                     else if (val >= 1.0) el.style.color = 'var(--status-amber)';
                     else el.style.color = 'var(--system-red)';
                 } else {
@@ -863,7 +863,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Timing constants
     const PROXIMITY_THRESHOLD = 80;     // px from right edge to start peek
-    const EXPAND_DELAY = 120;           // ms before fully expanding on hover
     const COLLAPSE_GRACE = 600;         // ms grace period before collapsing
     const CLOSE_TIMEOUT = 150;          // ms after leaving sidebar before closing
 

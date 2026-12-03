@@ -1,5 +1,27 @@
 # Development Log (SkillsBuilder Mode)
 
+## 2026-12-03 (v1.11.1 — 全面盤點與死碼／過時檔案清理)
+**需求內容摘要**：
+全面盤點專案資料夾，移除過時與無效的代碼、樣式、說明文案與廢棄檔案，並同步開發文件。
+
+**根因分析 (RCA)**：
+1. 歷次迭代（v1.3.1 移除數據預覽表與 Excel 匯出、v1.4.0 改採自適應圖表高度、v1.6.0→v1.11.0 多次色彩重構）遺留未引用常數、空殼 CSS 規則、舊變數映射與過時 Help Modal／README 描述。
+2. 專案根目錄殘留兩個早期 Agent 實驗用 Git Worktrees（`.claude/worktrees/agent-a90fe67c5738e65e7` v1.6.0 與 `wizardly-shirley-879e02` v1.4.0）及對應廢棄本地分支，且 `.gitignore` 未排除 `.claude/`。
+
+**矯正與預防措施 (CAPA)**：
+1. **移除廢棄 Worktrees 與分支**：執行 `git worktree remove --force` 清除兩組舊 worktree，刪除廢棄分支 `worktree-agent-a90fe67c5738e65e7` 與 `claude/wizardly-shirley-879e02`；於 `.gitignore` 新增 `.claude/` 防止本機代理暫存檔污染倉庫。
+2. **清理無效代碼與樣式**：
+   - `css/style.css`：移除 11 個未引用 CSS 變數（`--surface-deep`、`--accent-interactive`、`--status-amber-soft`、`--system-red-soft`、`--user-cobalt`、`--assistant-cyan`、`--workbench-bg`、`--card-bg`、`--border-color`、`--border-subtle`、`--font-mono`）與 4 個空規則區塊（`.summary-card.user-card` / `.assistant-card` / `.dev-card` / `.chart-container`）。
+   - `js/app.js`：兩處 `var(--user-cobalt)` 統一改為 `var(--accent)`；移除未使用的常數 `EXPAND_DELAY`。
+   - `js/chartRenderer.js`：移除未使用的常數 `TREND_CHART_HEIGHT_RATIO`。
+   - `index.html`：移除 HTML 空殼修飾類，並清除 Help Modal 中已於 v1.3.1 廢棄的「數據預覽表格」與「Excel 匯出」過時文案。
+3. **文件 100% 同步**：同步更新 `README.md`、`TASKS.md` 與 `wiki/highlight_out_of_spec.md` 至 v1.11.0 Weibull-Analyst 冷灰深海藍規範。
+
+**確效測試 (Check)**：
+- 靜態死碼掃描（CSS 變數／空規則／類別／ID／JS 宣告）：全數歸零（`0` 項殘留）。
+- `node --check` 檢查 `app.js`、`chartRenderer.js`、`excelParser.js` 全數 PASS。
+- `git worktree list` 與 `git branch -a` 確認僅剩乾淨的 `main`。
+
 ## 2026-12-03 (v1.11.0)
 **任務目標 (介面色彩遷移至 Weibull-Analyst 冷灰深海藍風格 - v1.11.0)**：
 1. 使用者需求：介面色彩風格參照 `https://chun-chieh-chang.github.io/Weibull-Analyst/` 修改，要求先解析、後規劃（含對比度與驗證條件）、再執行。
