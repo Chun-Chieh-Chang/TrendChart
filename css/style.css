@@ -1,46 +1,49 @@
 :root {
     /* ==========================================================================
-       Inset Focus Design Tokens — soft UI emphasizing pressed/inset surfaces
-       Components share the base colour; depth comes from light & shadow only.
+       Weibull-Analyst Soft UI Design Tokens — Cool Grey & Deep Navy
+       Components share #e3e5e9; depth comes from soft dual light/dark shadows.
+       All foreground tokens verified >= 4.5:1 WCAG AA on #e3e5e9.
        ========================================================================== */
 
-    /* 基底色 (Base Surface) — 淡綠 */
-    --surface: #edf7ee;
-    --surface-deep: #e5f1e7;
-    --shade: rgba(158, 186, 166, 0.6);
-    --shade-soft: rgba(158, 186, 166, 0.4);
-    --light: rgba(255, 255, 255, 0.95);
+    /* 基底色 (Base Surface) — 冷灰 (Weibull-Analyst --brand-bg) */
+    --surface: #e3e5e9;
+    --surface-deep: #d9dce2;
+    --shade: rgba(133, 140, 152, 0.45);
+    --shade-soft: rgba(133, 140, 152, 0.35);
+    --light: rgba(255, 255, 255, 0.90);
 
-    /* 頁面漸層 (Page Gradient) — 淡綠對角漸層 */
-    --bg-gradient: linear-gradient(145deg, #dcf0e1 0%, #eef8f0 42%, #e3f2e6 74%, #f3faf4 100%);
+    /* 頁面背景 (Flat Cool Grey — matches Weibull-Analyst zero-gradient Soft UI) */
+    --bg-gradient: #e3e5e9;
 
-    /* 凸起 / 內凹 (Raised & Inset) */
-    --raised: 6px 6px 14px var(--shade), -6px -6px 14px var(--light);
-    --raised-sm: 3px 3px 7px var(--shade), -3px -3px 7px var(--light);
-    --inset: inset 4px 4px 9px var(--shade), inset -4px -4px 9px var(--light);
-    --inset-sm: inset 2px 2px 5px var(--shade), inset -2px -2px 5px var(--light);
+    /* 凸起 / 內凹 (Raised & Inset — calibrated to Weibull-Analyst shadows) */
+    --raised: 8px 8px 16px rgba(133, 140, 152, 0.45), -8px -8px 16px rgba(255, 255, 255, 0.90);
+    --raised-sm: 4px 4px 10px rgba(133, 140, 152, 0.40), -4px -4px 10px rgba(255, 255, 255, 0.85);
+    --inset: inset 5px 5px 10px rgba(133, 140, 152, 0.40), inset -5px -5px 10px rgba(255, 255, 255, 0.85);
+    --inset-sm: inset 3px 3px 7px rgba(133, 140, 152, 0.35), inset -3px -3px 7px rgba(255, 255, 255, 0.80);
+    --shadow-accent: 5px 5px 14px rgba(30, 58, 95, 0.35), -4px -4px 10px rgba(255, 255, 255, 0.80);
 
-    /* 文字 (Green-neutral Typography) */
-    --text-primary: #35473c;
-    --text-secondary: #6b7d72;
-    --text-muted: #8b9b91;
-    --divider: rgba(53, 71, 60, 0.08);
+    /* 文字 (Cool Slate Typography — AAA / AA on #e3e5e9) */
+    --text-primary: #1e222b;
+    --text-secondary: #59616e;
+    --text-muted: #5f6775;
+    --divider: rgba(30, 34, 43, 0.14);
 
-    /* 強調金 (Accent Gold) */
-    --accent: #8f6c14;
-    --accent-deep: #75570f;
-    --accent-soft: rgba(143, 108, 20, 0.16);
-    --accent-grad: linear-gradient(90deg, #c8a63f 0%, #8f6c14 100%);
+    /* 品牌深海軍藍 & 互動藍 (Weibull-Analyst --brand-primary / --brand-accent) */
+    --accent: #1e3a5f;
+    --accent-deep: #2c4a6e;
+    --accent-interactive: #3b82f6;
+    --accent-soft: rgba(30, 58, 95, 0.14);
+    --accent-grad: linear-gradient(90deg, #2c4a6e 0%, #1e3a5f 100%);
 
-    /* 語意色 — 柔和 (Soft Semantic)：琥珀偏橙以與金色主色區隔 */
-    --status-green: #3fa96b;
-    --status-green-soft: rgba(63, 169, 107, 0.14);
-    --status-amber: #c96a1d;
-    --status-amber-soft: rgba(201, 106, 29, 0.16);
-    --system-red: #e0625b;
-    --system-red-soft: rgba(224, 98, 91, 0.14);
-    --system-red-light: #fdf0ed;
-    --status-amber-light: #fbeee0;
+    /* 語意色 (Weibull Hue Family, AA-hardened >= 4.5:1 on #e3e5e9) */
+    --status-green: #046c4e;
+    --status-green-soft: rgba(16, 185, 129, 0.14);
+    --status-amber: #9a4708;
+    --status-amber-soft: rgba(245, 158, 11, 0.16);
+    --system-red: #c81e1e;
+    --system-red-soft: rgba(239, 68, 68, 0.14);
+    --system-red-light: #f7e4e4;
+    --status-amber-light: #f6ead9;
 
     /* 舊變數映射 (referenced by app.js for Ca/Cpk grading & date hints) */
     --user-cobalt: var(--accent);
@@ -193,11 +196,11 @@ td {
     transform: rotate(180deg);
 }
 
-/* Title block with the soft gold rule underneath */
+/* Title block with the navy rule underneath */
 .sidebar-header {
     margin-bottom: 1.5rem;
     padding-bottom: 1.125rem;
-    border-bottom: 2px solid rgba(143, 108, 20, 0.35);
+    border-bottom: 2px solid rgba(30, 58, 95, 0.25);
 }
 
 .logo {
@@ -304,7 +307,7 @@ td {
 
 .drop-zone:hover,
 .drop-zone.active {
-    box-shadow: var(--inset), 0 0 0 2px rgba(143, 108, 20, 0.35);
+    box-shadow: var(--inset), 0 0 0 2px rgba(30, 58, 95, 0.45);
 }
 
 .drop-zone .lucide {
@@ -371,7 +374,7 @@ td {
     appearance: none;
     padding-right: 2.25rem;
     cursor: pointer;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2383795f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2359616e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 1rem center;
 }
@@ -386,7 +389,7 @@ td {
 .custom-input:focus,
 .filter-search:focus {
     outline: none;
-    box-shadow: var(--inset-sm), 0 0 0 2px rgba(143, 108, 20, 0.4);
+    box-shadow: var(--inset-sm), 0 0 0 2px rgba(30, 58, 95, 0.50);
 }
 
 .custom-select option {
@@ -456,16 +459,16 @@ td {
 }
 
 /* ==========================================================================
-   Buttons — raised, press to inset
+   Buttons — Weibull-Analyst solid navy CTA & soft raised secondary
    ========================================================================== */
 .primary-button {
     width: 100%;
     padding: 0.75rem 1rem;
-    background: var(--surface);
-    color: var(--accent);
+    background: var(--accent);
+    color: #ffffff;
     border: none;
     border-radius: var(--radius-md);
-    box-shadow: var(--raised);
+    box-shadow: var(--shadow-accent);
     font-family: var(--font-sans);
     font-weight: 700;
     font-size: 0.875rem;
@@ -478,11 +481,12 @@ td {
 }
 
 .primary-button:hover {
-    color: var(--accent-deep);
+    background: var(--accent-deep);
+    color: #ffffff;
 }
 
 .primary-button:active {
-    box-shadow: var(--inset);
+    box-shadow: inset 3px 3px 8px rgba(15, 29, 48, 0.55);
 }
 
 .primary-button .lucide {
@@ -563,7 +567,7 @@ td {
 .icon-button:focus-visible,
 .label-side-btn:focus-visible,
 input[type="checkbox"]:focus-visible {
-    outline: 2px solid rgba(143, 108, 20, 0.55);
+    outline: 2px solid rgba(59, 130, 246, 0.65);
     outline-offset: 3px;
 }
 
@@ -603,7 +607,7 @@ input[type="checkbox"]:focus-visible {
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: #c9d4c9;
+    background: #b8c0cc;
     box-shadow: 1px 1px 3px var(--shade), -1px -1px 2px var(--light);
     transition: left 0.25s var(--ease), background 0.25s var(--ease);
 }
@@ -786,7 +790,7 @@ input[type="checkbox"]:focus-visible {
 }
 
 .card-icon.cyan {
-    background: rgba(139, 155, 145, 0.14);
+    background: rgba(89, 97, 110, 0.14);
     color: var(--text-secondary);
 }
 
@@ -1084,7 +1088,7 @@ input[type="checkbox"]:focus-visible {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(237, 247, 238, 0.72);
+    background: rgba(227, 229, 233, 0.78);
     -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
     display: flex;
@@ -1105,7 +1109,7 @@ input[type="checkbox"]:focus-visible {
 
 .modal-header {
     padding: 1.25rem 1.25rem 1.125rem 1.75rem;
-    border-bottom: 2px solid rgba(143, 108, 20, 0.35);
+    border-bottom: 2px solid rgba(30, 58, 95, 0.25);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1149,7 +1153,7 @@ input[type="checkbox"]:focus-visible {
     z-index: 9999;
     padding: 0.625rem 0.875rem;
     background: var(--text-primary);
-    color: #f2faf4;
+    color: #f8fafc;
     border-radius: var(--radius-sm);
     box-shadow: 6px 6px 16px var(--shade);
     font-size: 0.8125rem;
@@ -1183,12 +1187,12 @@ input[type="checkbox"]:focus-visible {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #c9d4c9;
+    background: #bcc3ce;
     border-radius: var(--radius-pill);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #b4c2b4;
+    background: #9aa3b2;
 }
 
 /* Lucide Uniform Sizing */
